@@ -6,6 +6,28 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- A `Read` deny rule can hide a rule or a nested CLAUDE.md, so the diagnosis of an ignored rule now looks for the `Instruction file not loaded` notice, and a new deny rule is checked against the rules and the files that pointers target.
+- Two more glob failures: a `[` that matches nothing, and an unquoted glob in a file with Windows line endings. The skill now asks for quoted globs.
+- Advice for a procedure moved to a skill: keep `SKILL.md` under 500 lines and put the steps that must survive compaction at the top.
+- After adding a skill, a hook, or an output style, the skill suggests `/status` to catch broken files and hook matchers that never match.
+- The hook audit also runs the other way: a hook or deny rule that only enforces a preference goes.
+
+### Changed
+
+- A fact the team needs stays in CLAUDE.md even when Claude discovered it. Auto memory stays on one machine, so the skill no longer routes such facts there, and only personal notes leave the shared file.
+- A fact found in the repo is cut only if Claude would actually look for it; one that takes digging every session keeps its line.
+- A "When compacting, always preserve..." line is no longer kept by default, since the docs stopped describing it. The skill points to `/compact <focus>` and a `SessionStart` hook instead.
+
+### Fixed
+
+- Symlinked rules: a link that points outside the project needs the user's approval for external imports, then loads only its unscoped rules, and a link to a network path never loads.
+- `mcp_tool` hooks count as enforcement, alongside `command` and `http`.
+- `InstructionsLoaded` also fires for an `AGENTS.md` that a CLAUDE.md symlinks to.
+- `/init` with `CLAUDE_CODE_NEW_INIT=1` also reads Devin, Windsurf, and Cline rules.
+- A skill in a subdirectory's `.claude/skills/` loads only after `/cd` there when the Bash sandbox is on.
+
 ## [2.1.0] - 2026-11-08
 
 ### Added

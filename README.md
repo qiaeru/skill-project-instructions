@@ -114,7 +114,7 @@ Every run is a real model call billed to your account, roughly cases Ã— 3 runs Ã
 
 - The skill optimizes an existing `CLAUDE.md`; it does not author one from scratch. Use `/init` for that, then optimize.
 - It overlaps with `/doctor` on the derivable-content cut and with `/doctor prompt-audit` on contradictions and stale references, on purpose: those are the quick native passes, and this skill adds the checks they do not make.
-- It does not edit auto memory (`MEMORY.md`, the notes Claude Code writes for itself). It only routes learning-type content found in `CLAUDE.md` toward that system, since auto memory already captures discovered facts on its own.
+- It does not edit auto memory (`MEMORY.md`, the notes Claude Code writes for itself). Auto memory stays on one machine, so a fact the team needs stays in `CLAUDE.md` even when Claude discovered it, and only personal notes leave the shared file, for `CLAUDE.local.md`.
 - It only points to documentation that exists. It will not invent references, and it verifies each pointer resolves before writing it.
 - It judges form and structure against Anthropic's guidance, not the correctness of your project's rules. If a rule is wrong, the skill keeps it; it only decides whether it belongs in `CLAUDE.md` and how to phrase it.
 - The 200-line target is a soft ceiling. The skill never deletes a load-bearing rule just to hit a number.
