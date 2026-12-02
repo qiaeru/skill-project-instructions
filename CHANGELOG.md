@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [2.2.0] - 2026-12-02
+
 ### Added
 
 - A `Read` deny rule can hide a rule or a nested CLAUDE.md, so the diagnosis of an ignored rule now looks for the `Instruction file not loaded` notice, and a new deny rule is checked against the rules and the files that pointers target.
