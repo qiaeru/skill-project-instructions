@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [2.2.1] - 2026-12-08
+
 ### Changed
 
 - `SKILL.md` drops three items of its "Don't" list that restated procedure steps: rewriting kept lines, writing before proposing, and moving a team fact to auto memory. The steps still carry each rule.
