@@ -1,7 +1,7 @@
 // Markdown hygiene for the repo. Prose is written one paragraph per
 // logical line, so no line-length limit. Emphasis and strong both use
-// asterisks, matching the repo's existing prose. CLAUDE.md is gitignored
-// local notes, excluded so local runs match CI; the eval fixtures are
+// asterisks, matching the repo's existing prose. CLAUDE.md and .claude/
+// are gitignored local files, excluded so local runs match CI; the eval fixtures are
 // deliberately bloated CLAUDE.md files and the case files are grader
 // definitions, not prose to lint.
 {
@@ -12,5 +12,5 @@
     "MD050": { "style": "asterisk" }
   },
   "globs": ["**/*.md"],
-  "ignores": ["node_modules/**", "CLAUDE.md", "evals/**"]
+  "ignores": ["node_modules/**", "CLAUDE.md", ".claude/**", "evals/**"]
 }
