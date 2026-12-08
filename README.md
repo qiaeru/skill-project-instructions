@@ -56,7 +56,7 @@ It then resolves contradictions to a single source of truth and verifies that ev
 
 Not every "reference" saves tokens, and the skill tells them apart. A prose pointer loads on demand and costs one line; an `@path` import loads the whole file at launch and saves nothing. The [referencing-techniques](skills/optimizing-project-instructions/references/referencing-techniques.md) reference covers all five mechanisms (prose pointer, import, path-scoped rule, nested CLAUDE.md, skill), plus hooks, and when to use each.
 
-It also handles `AGENTS.md`. Claude Code 2.1.277 and later reads it natively, but by default only when no `CLAUDE.md` or `CLAUDE.local.md` exists, so the skill optimizes a loaded `AGENTS.md` like a `CLAUDE.md` and fixes the setups that silently hide it: a `CLAUDE.md` next to it that does not import it, a sentence asking Claude to read it, or a new `CLAUDE.local.md` created in a repo that relied on it.
+It also handles `AGENTS.md`. Claude Code 2.1.277 and later reads it natively, but by default only when no `CLAUDE.md`, `.claude/CLAUDE.md`, or `CLAUDE.local.md` exists, so the skill optimizes a loaded `AGENTS.md` like a `CLAUDE.md` and fixes the setups that silently hide it: a `CLAUDE.md` next to it that does not import it, a sentence asking Claude to read it, or a new `CLAUDE.local.md` created in a repo that relied on it.
 
 ## Installation
 
@@ -90,7 +90,7 @@ When you change the skill in this repo, re-copy the `skills/optimizing-project-i
 
 ## Usage
 
-Once installed, ask Claude to "optimize the CLAUDE.md" (or trim, audit, shrink, clean up, improve it). Claude recognizes the request from the skill's `description` and runs the procedure: it reads the current `CLAUDE.md`, inventories the project's docs, then cuts, references, de-duplicates, and restructures, ending with a before and after line count.
+Once installed, ask Claude to "optimize the CLAUDE.md" (or trim, audit, shrink, clean up, improve it). Claude recognizes the request from the skill's `description` and runs the procedure: it reads the current `CLAUDE.md`, inventories the project's docs, then cuts, references, de-duplicates, and restructures, ending with the line and character counts before and after.
 
 You can also invoke it explicitly by name for a full pass (`/project-instructions:optimizing-project-instructions` when installed as a plugin, `/optimizing-project-instructions` when copied manually), or point it at a specific file (`CLAUDE.local.md`, a nested `CLAUDE.md`, or an `AGENTS.md`).
 

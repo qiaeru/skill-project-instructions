@@ -78,12 +78,9 @@ The decision tree, the detail of each mechanism, hooks, and the `AGENTS.md` wiri
 ## Don't
 
 - Don't cut a rule just because it is long. Apply the keep test, not a word count. A non-obvious gotcha earns its lines.
-- Don't rewrite what you keep. A line that passed both tests keeps its wording unless it is vague; churn hides the real changes in the diff.
 - Don't invent or assume documentation. Only point to files that exist.
-- Don't move a team fact to auto memory because Claude discovered it: auto memory stays on one machine, so the rest of the team never sees it.
 - Don't move team-shared project rules into `CLAUDE.local.md`; that hides them from the team. Local is for personal, machine-specific notes only.
 - Don't keep cutting because the user says it is still too big. A line count is a symptom, never the goal: when every line passes both tests, say so and stop.
-- Don't write before proposing. Show the block-by-block classification and the diff first.
 
 ## Examples
 

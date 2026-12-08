@@ -6,6 +6,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Changed
+
+- `SKILL.md` drops three items of its "Don't" list that restated procedure steps: rewriting kept lines, writing before proposing, and moving a team fact to auto memory. The steps still carry each rule.
+
+### Fixed
+
+- The scoped-rules reference announced three silent failures and listed five.
+- The README now names `.claude/CLAUDE.md` among the files that switch off native `AGENTS.md` reading, and says the final report gives character counts as well as line counts.
+
 ## [2.2.0] - 2026-12-02
 
 ### Added
