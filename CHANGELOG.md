@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/),
 
 ## [Unreleased]
 
+## [2.3.0] - 2026-12-28
+
 ### Added
 
 - The skill looks for lines written for older models that now do harm: writing rules such as "sacrifice grammar", standing orders to delegate to subagents, and requests to write out reasoning. For a broad "ask first" rule, it suggests a narrower version and leaves the decision to the user.
@@ -228,7 +230,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/),
 
 - Skill `optimizing-claude-md`: trims a project's CLAUDE.md to what is strictly necessary, following Anthropic's memory and best-practice guidance (keep test, under 200 lines, specific and verifiable phrasing). It scans the project's documentation and replaces derivable or duplicated content with on-demand references rather than rewriting it in CLAUDE.md, saving context tokens and preventing the file from contradicting the docs. Three reference files cover the include/exclude table, the four referencing mechanisms and their load-time costs, and before/after examples.
 
-[Unreleased]: https://github.com/qiaeru/skill-project-instructions/compare/v2.2.1...HEAD
+[Unreleased]: https://github.com/qiaeru/skill-project-instructions/compare/v2.3.0...HEAD
+[2.3.0]: https://github.com/qiaeru/skill-project-instructions/compare/v2.2.1...v2.3.0
 [2.2.1]: https://github.com/qiaeru/skill-project-instructions/compare/v2.2.0...v2.2.1
 [2.2.0]: https://github.com/qiaeru/skill-project-instructions/compare/v2.1.0...v2.2.0
 [2.1.0]: https://github.com/qiaeru/skill-project-instructions/compare/v2.0.1...v2.1.0
