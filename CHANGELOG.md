@@ -6,12 +6,23 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/),
 
 ## [Unreleased]
 
+### Added
+
+- The skill looks for lines written for older models that now do harm: writing rules such as "sacrifice grammar", standing orders to delegate to subagents, and requests to write out reasoning. For a broad "ask first" rule, it suggests a narrower version and leaves the decision to the user.
+- New loading facts: a shell command such as `sed -i` does not trigger a path-scoped rule, imports on Windows need forward slashes, and `CLAUDE_CONFIG_DIR` stops `~/.claude` instructions from loading since Claude Code 2.1.347.
+
 ### Changed
 
+- The skill is rewritten for current models, from about 6,800 words to 2,300. The step-by-step procedure, the worked examples, and the lists of things Claude already does unprompted are gone. The loading rules, the failure modes, and the working rules that change the result stay.
+- The report names the gaps to look for: environment variables the code reads, generated directories, and non-obvious scripts.
 - The `Evals` workflow pins Claude Sonnet 5.6, with Claude Haiku 5.5 as the judge.
 
 ### Fixed
 
+- The `InstructionsLoaded` hook also fires for an `AGENTS.md` that Claude Code reads natively, since 2.1.346.
+- The size warning for instruction files appears in `/status`, and the docs no longer mention one at startup.
+- The deny rule the skill gave for force-pushes, `Bash(git push --force*)`, missed `git push origin main --force`. The skill now explains what a `Bash` rule misses and keeps the prose line when the rule covers only part of a ban.
+- A `SessionStart` hook that prints `AGENTS.md` is removed only when the file also loads another way.
 - Graders in three eval cases penalized correct answers, such as a true statement about when `AGENTS.md` stops loading.
 - The `lean` eval fixture, meant to need no change, held an inverted `HOST_TEST` rule.
 

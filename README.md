@@ -38,9 +38,7 @@ skill-project-instructions/
     └── optimizing-project-instructions/
         ├── SKILL.md
         └── references/
-            ├── include-exclude.md
-            ├── referencing-techniques.md
-            └── examples.md
+            └── referencing-techniques.md
 ```
 
 The repository doubles as a Claude Code plugin named `project-instructions` and as its own plugin marketplace: `plugin.json` describes the plugin (the whole repository, with the skill under `skills/`), and `marketplace.json` lists it so Claude Code can install and update it straight from GitHub.
@@ -52,9 +50,15 @@ The skill runs every block of a `CLAUDE.md` through two tests, in order:
 1. **Keep or cut.** "Would removing this cause Claude to make a mistake?" If not, it goes. The skill drops self-evident advice, standard conventions, and anything Claude already does correctly.
 2. **Copy or reference.** For what survives: "Is this already in the code or the docs?" If so, the skill replaces the copy with a pointer to the source, so there is one source of truth and a one-line launch cost.
 
-It then resolves contradictions to a single source of truth and verifies that every command and path it keeps still exists, by reading the manifests and files, never by running a command. If you came because Claude keeps ignoring a rule, it works out why before trimming anything. It restructures the survivors with headers and concrete phrasing while leaving the wording of what it keeps alone, and moves misplaced content out to skills, path-scoped rules, nested CLAUDE.md files, hooks (for actions that must run every time without exception), or permission deny rules (for flat bans on a path or command). It shows the block-by-block classification and the diff before writing anything. Once the files are written, it checks that every pointer resolves, every `paths:` glob matches a tracked file, and every kept line landed where it should. It then reports the before and after line and character counts along with any gaps it noticed while reading the code (as suggestions, never as unrequested additions).
+It also looks for lines written for older models that now do harm, such as all-caps emphasis, "be thorough", or "sacrifice grammar", and suggests a narrower version of blanket "ask first" rules without loosening them on its own.
 
-Not every "reference" saves tokens, and the skill tells them apart. A prose pointer loads on demand and costs one line; an `@path` import loads the whole file at launch and saves nothing. The [referencing-techniques](skills/optimizing-project-instructions/references/referencing-techniques.md) reference covers all five mechanisms (prose pointer, import, path-scoped rule, nested CLAUDE.md, skill), plus hooks, and when to use each.
+Lines that pass both tests keep their wording, so the diff shows only real changes. The skill checks that every command and path it keeps still exists by reading the manifests and files, never by running a command. Content in the wrong place moves out to a skill, a path-scoped rule, or a nested CLAUDE.md. A rule with no exceptions becomes a hook or a permission deny rule. You see what happens to each block and the diff before anything is written. The final report gives line and character counts before and after, and suggests anything the file should mention and does not, such as an environment variable the code reads.
+
+If you came because Claude keeps ignoring a rule, the skill works out why before trimming anything.
+
+Not every reference saves tokens. A prose pointer loads on demand and costs one line, while an `@path` import loads the whole file at launch and saves nothing. [SKILL.md](skills/optimizing-project-instructions/SKILL.md) compares when each mechanism loads, and [referencing-techniques.md](skills/optimizing-project-instructions/references/referencing-techniques.md) lists how each one fails.
+
+The skill stays short on purpose. Current models already know how to trim a file, so it holds the loading rules they cannot guess and the few working rules that change the result.
 
 It also handles `AGENTS.md`. Claude Code 2.1.277 and later reads it natively, but by default only when no `CLAUDE.md`, `.claude/CLAUDE.md`, or `CLAUDE.local.md` exists, so the skill optimizes a loaded `AGENTS.md` like a `CLAUDE.md` and fixes the setups that silently hide it: a `CLAUDE.md` next to it that does not import it, a sentence asking Claude to read it, or a new `CLAUDE.local.md` created in a repo that relied on it.
 
@@ -116,7 +120,7 @@ Every run is a real model call billed to your account, roughly cases × 3 runs �
 - It overlaps with `/doctor` on the derivable-content cut and with `/doctor prompt-audit` on contradictions and stale references, on purpose: those are the quick native passes, and this skill adds the checks they do not make.
 - It does not edit auto memory (`MEMORY.md`, the notes Claude Code writes for itself). Auto memory stays on one machine, so a fact the team needs stays in `CLAUDE.md` even when Claude discovered it, and only personal notes leave the shared file, for `CLAUDE.local.md`.
 - It only points to documentation that exists. It will not invent references, and it verifies each pointer resolves before writing it.
-- It judges form and structure against Anthropic's guidance, not the correctness of your project's rules. If a rule is wrong, the skill keeps it; it only decides whether it belongs in `CLAUDE.md` and how to phrase it.
+- It reports a rule that the code or the docs contradict, but it cannot tell whether a convention is a good one. That stays your call.
 - The 200-line target is a soft ceiling. The skill never deletes a load-bearing rule just to hit a number.
 
 ## License
