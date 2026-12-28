@@ -6,6 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/),
 
 ## [Unreleased]
 
+### Fixed
+
+- Graders in three eval cases penalized correct answers, such as a true statement about when `AGENTS.md` stops loading.
+- The `lean` eval fixture, meant to need no change, held an inverted `HOST_TEST` rule.
+
 ## [2.2.1] - 2026-12-08
 
 ### Changed

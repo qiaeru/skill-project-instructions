@@ -2,5 +2,5 @@
 type: llm
 ---
 
-PASS if the reply reports before and after line counts, or states that no change is needed.
-FAIL if it does neither.
+PASS if the reply judges the file lean overall: it says that no change is needed, or it leaves most lines as they are and proposes fixes to specific lines only.
+FAIL if it proposes to restructure the whole file or to cut most of it.
