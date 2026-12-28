@@ -2,7 +2,7 @@
 
 All notable changes to this project will be documented in this file.
 
-The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
@@ -207,3 +207,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Added
 
 - Skill `optimizing-claude-md`: trims a project's CLAUDE.md to what is strictly necessary, following Anthropic's memory and best-practice guidance (keep test, under 200 lines, specific and verifiable phrasing). It scans the project's documentation and replaces derivable or duplicated content with on-demand references rather than rewriting it in CLAUDE.md, saving context tokens and preventing the file from contradicting the docs. Three reference files cover the include/exclude table, the four referencing mechanisms and their load-time costs, and before/after examples.
+
+[Unreleased]: https://github.com/qiaeru/skill-project-instructions/compare/v2.2.1...HEAD
+[2.2.1]: https://github.com/qiaeru/skill-project-instructions/compare/v2.2.0...v2.2.1
+[2.2.0]: https://github.com/qiaeru/skill-project-instructions/compare/v2.1.0...v2.2.0
+[2.1.0]: https://github.com/qiaeru/skill-project-instructions/compare/v2.0.1...v2.1.0
+[2.0.1]: https://github.com/qiaeru/skill-project-instructions/compare/v2.0.0...v2.0.1
+[2.0.0]: https://github.com/qiaeru/skill-project-instructions/compare/v1.6.0...v2.0.0
+[1.6.0]: https://github.com/qiaeru/skill-project-instructions/compare/v1.5.0...v1.6.0
+[1.5.0]: https://github.com/qiaeru/skill-project-instructions/compare/v1.4.1...v1.5.0
+[1.4.1]: https://github.com/qiaeru/skill-project-instructions/compare/v1.4.0...v1.4.1
+[1.4.0]: https://github.com/qiaeru/skill-project-instructions/compare/v1.3.0...v1.4.0
+[1.3.0]: https://github.com/qiaeru/skill-project-instructions/compare/v1.2.0...v1.3.0
+[1.2.0]: https://github.com/qiaeru/skill-project-instructions/compare/v1.1.0...v1.2.0
+[1.1.0]: https://github.com/qiaeru/skill-project-instructions/compare/v1.0.0...v1.1.0
+[1.0.0]: https://github.com/qiaeru/skill-project-instructions/releases/tag/v1.0.0
