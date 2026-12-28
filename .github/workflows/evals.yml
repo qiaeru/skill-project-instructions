@@ -32,7 +32,7 @@ jobs:
           npx -y @anthropic-ai/claude-code plugin eval . ${TAG:+--tag "$TAG"}
           --scaffold --allow-tools Edit Write --trust-plugin
           --json results.json --threshold 0.8
-          --model claude-sonnet-5 --judge-model claude-haiku-4-5
+          --model claude-sonnet-5-6 --judge-model claude-haiku-5-5
           --no-publish --max-cost-usd 25
       - name: Keep the results
         if: always()

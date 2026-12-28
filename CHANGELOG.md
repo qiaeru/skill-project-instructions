@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/),
 
 ## [Unreleased]
 
+### Changed
+
+- The `Evals` workflow pins Claude Sonnet 5.6, with Claude Haiku 5.5 as the judge.
+
 ### Fixed
 
 - Graders in three eval cases penalized correct answers, such as a true statement about when `AGENTS.md` stops loading.
